@@ -57,6 +57,10 @@ class TouchUtil
 		{
 			if (touch.overlaps(object, camera ?? object.camera)) return true;
 		}
+		if (FlxG.touches.list.length == 0 && (FlxG.mouse.pressed || FlxG.mouse.justPressed || FlxG.mouse.justReleased))
+		{
+			if (FlxG.mouse.overlaps(object, camera ?? object.camera)) return true;
+		}
 		#end
 
 		return false;
@@ -84,12 +88,25 @@ class TouchUtil
 				@:privateAccess
 				if (object.overlapsPoint(touch.getWorldPosition(camera, object._point), true, camera)) return true;
 			}
+			if (FlxG.touches.list.length == 0 && (FlxG.mouse.pressed || FlxG.mouse.justPressed || FlxG.mouse.justReleased))
+			{
+				@:privateAccess
+				if (object.overlapsPoint(FlxG.mouse.getWorldPosition(camera, object._point), true, camera)) return true;
+			}
 			}
 		}
 		else
 		{
-			@:privateAccess
-			if (object.overlapsPoint(touch.getWorldPosition(camera, object._point), true, camera)) return true;
+			if (touch != null)
+			{
+				@:privateAccess
+				if (object.overlapsPoint(touch.getWorldPosition(camera, object._point), true, camera)) return true;
+			}
+			else if (FlxG.mouse.pressed || FlxG.mouse.justPressed || FlxG.mouse.justReleased)
+			{
+				@:privateAccess
+				if (object.overlapsPoint(FlxG.mouse.getWorldPosition(camera, object._point), true, camera)) return true;
+			}
 		}
 		#end
 
@@ -149,6 +166,7 @@ class TouchUtil
 		{
 			if (touch.pressed) return true;
 		}
+		if (FlxG.touches.list.length == 0 && FlxG.mouse.pressed) return true;
 		#end
 
 		return false;
@@ -162,6 +180,7 @@ class TouchUtil
 		{
 			if (touch.justPressed) return true;
 		}
+		if (FlxG.touches.list.length == 0 && FlxG.mouse.justPressed) return true;
 		#end
 
 		return false;
@@ -175,6 +194,7 @@ class TouchUtil
 		{
 			if (touch.justReleased) return true;
 		}
+		if (FlxG.touches.list.length == 0 && FlxG.mouse.justReleased) return true;
 		#end
 
 		return false;

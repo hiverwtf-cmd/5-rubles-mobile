@@ -1650,6 +1650,9 @@ class OptionsSubState extends MusicBeatSubstate
 	public var controllerMode(default, set):Bool = false;
 	function set_controllerMode(a:Bool)
 	{
+		#if android
+		a = false;
+		#end
 		if (controllerMode != a)
 		{
 			controllerMode = a;

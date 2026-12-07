@@ -363,6 +363,14 @@ class Main extends flixel.FlxGame
 
 		game.backend.ShaderResizeFix.init();
 		// game.backend.utils.GamepadUtil.init();
+		#if android
+		// Disable hardware gamepad polling so interactive boards' IR remotes are not treated as gamepads
+		if (FlxG.gamepads != null)
+		{
+			FlxG.gamepads.reset();
+			FlxG.inputs.remove(FlxG.gamepads);
+		}
+		#end
 		ClientPrefs.init();
 		CoolUtil.init();
 		game.backend.utils.ShadersData.init();

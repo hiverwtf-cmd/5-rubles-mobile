@@ -116,12 +116,16 @@ class Controls
 	@:noCompletion
 	function __gamepadHelper(keys:Array<FlxGamepadInputID>, f:FlxGamepadInputID->Bool):Bool
 	{
+		#if android
+		return false;
+		#else
 		if (keys != null)
 			for (key in keys)
 				if (f(key))
 					return controllerMode = true;
 
 		return false;
+		#end
 	}
 
 	@:noCompletion
@@ -132,11 +136,13 @@ class Controls
 			controllerMode = false;
 			return true;
 		}
+		#if !android
 		else if (FlxG.gamepads.anyButton(state))
 		{
 			controllerMode = true;
 			return true;
 		}
+		#end
 		return false;
 	}
 

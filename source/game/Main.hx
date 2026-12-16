@@ -47,6 +47,13 @@ import openfl.utils.*;
 #include <winuser.h>
 ')
 #end
+#if android
+@:buildXml("
+<target id='haxe'>
+	<lib name='-latomic' if='android' />
+</target>
+")
+#end
 class Main extends flixel.FlxGame
 {
 	public static function main():Void

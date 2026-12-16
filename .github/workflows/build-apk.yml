@@ -107,8 +107,35 @@ jobs:
       - name: Create Version Tag
         run: echo "${{github.run_id}}" > VERSION
 
+      - name: Patch hxcpp Android toolchain for libatomic (armv7)
+        run: |
+          HXCPP_DIR=$(haxelib path hxcpp | head -n 1)
+          TOOLCHAIN="$HXCPP_DIR/toolchain/android-toolchain-clang.xml"
+          echo "Checking $TOOLCHAIN"
+          if [ -f "$TOOLCHAIN" ] && ! grep -q -- "-latomic" "$TOOLCHAIN"; then
+            sed -i 's|<lib name="-ldl" />|<lib name="-ldl" />\n\t\t<lib name="-latomic" />|g' "$TOOLCHAIN"
+            sed -i 's|<lib name="-ldl"/>|<lib name="-ldl"/>\n\t\t<lib name="-latomic"/>|g' "$TOOLCHAIN"
+            echo "Patched -latomic into $TOOLCHAIN"
+            grep -n "latomic" "$TOOLCHAIN" || true
+          fi
+
       - name: Compile
         run: haxelib run lime build android -release
+
+      - name: Verify no undefined __atomic symbols in libApplicationMain.so
+        run: |
+          LLVM_NM=$(find "$ANDROID_NDK_ROOT" -name "llvm-nm" -type f | head -n 1)
+          for so in $(find export -name "libApplicationMain.so" -type f); do
+            echo "Checking $so..."
+            UNDEF=$("$LLVM_NM" -D -u "$so" | grep "__atomic_" || true)
+            if [ -n "$UNDEF" ]; then
+              echo "ERROR: Found undefined __atomic symbols in $so:"
+              echo "$UNDEF"
+              exit 1
+            else
+              echo "OK: No undefined __atomic symbols in $so"
+            fi
+          done
 
       - name: Sign and Align APK
         run: |

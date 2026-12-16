@@ -39,7 +39,9 @@ class GamepadUtil
 		#if ALLOW_HAPTICS
 		if (!canUseMobileHaptics())
 			return;
-		Haptic.vibrateOneShot(duration, clamp01(amplitude), clamp01(sharpness));
+		try {
+			Haptic.vibrateOneShot(duration, clamp01(amplitude), clamp01(sharpness));
+		} catch (_:Dynamic) {}
 		#end
 	}
 
@@ -48,7 +50,9 @@ class GamepadUtil
 		#if ALLOW_HAPTICS
 		if (!canUseMobileHaptics())
 			return;
-		Haptic.vibratePattern(durations, amplitudes, sharpnesses);
+		try {
+			Haptic.vibratePattern(durations, amplitudes, sharpnesses);
+		} catch (_:Dynamic) {}
 		#end
 	}
 

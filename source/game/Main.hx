@@ -60,7 +60,11 @@ class Main extends flixel.FlxGame
 	{
 		// Credits to MAJigsaw77 (he's the og author for this code)
 		#if extension-androidtools
-		Sys.setCwd(Path.addTrailingSlash(VERSION.SDK_INT > 30 ? Context.getObbDir() : Context.getExternalFilesDir()));
+		try {
+			var androidDir:String = VERSION.SDK_INT > 30 ? Context.getObbDir() : Context.getExternalFilesDir();
+			if (androidDir != null && androidDir.length > 0)
+				Sys.setCwd(Path.addTrailingSlash(androidDir));
+		} catch (_:Dynamic) {}
 		#elseif ios
 		Sys.setCwd(System.documentsDirectory);
 		#end

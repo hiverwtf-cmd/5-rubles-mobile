@@ -363,7 +363,7 @@
 	<haxedef name="ALLOW_EIGHTSINES" if="ALLOW_EIGHTSINES" value="${ALLOW_EIGHTSINES}"/>
 	<haxedef name="TOUCH_CONTROLS" if="TOUCH_CONTROLS" value="${TOUCH_CONTROLS}"/>
 
-	<config:android target-sdk-version="33"/>
+	<config:android minimum-sdk-version="21" target-sdk-version="33"/>
 	<certificate path="release.jks" alias="5rubles" password="5rublespass" alias-password="5rublespass" if="android" />
 
 	<haxedef name="BUILD_DIR" if="BUILD_DIR" value="${BUILD_DIR}"/>
